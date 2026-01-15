@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita Teknologi | RafaelTech</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a0f url('https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      color: #eaeaea;
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 10, 20, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 1000;
+      transition: background 0.3s ease;
+    }
+    header:hover { background: rgba(10,10,25,0.95); }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #00ffff;
+      text-shadow: 0 0 8px #00ffff;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    nav ul li a {
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease, transform 0.3s ease;
+      position: relative;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #00ffff;
+      box-shadow: 0 0 8px #00ffff;
+      transition: width 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #00ffff;
+      transform: translateY(-2px);
+    }
+    nav ul li a:hover::after { width: 100%; }
+
+    main {
+      padding: 6rem 3rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(10,10,20,0.8);
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0,255,255,0.05);
+      backdrop-filter: blur(4px);
+    }
+
+    .headline {
+      text-align: center;
+      margin-bottom: 4rem;
+      animation: fadeInDown 1.2s ease;
+    }
+    .headline h2 {
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, #00ffff, #0077ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 12px rgba(0,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+    .headline p {
+      color: #b0dfff;
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .featured {
+      background: linear-gradient(145deg, #0e0e15, #131321);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 0 30px rgba(0,255,255,0.1);
+      margin-bottom: 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 1.4s ease;
+    }
+    .featured img {
+      width: 100%;
+      max-width: 1000px;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .featured h3 {
+      font-size: 2rem;
+      color: #00ffff;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .featured p {
+      max-width: 900px;
+      color: #ccc;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .featured small {
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .article {
+      background: #111119;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 0 20px rgba(0,255,255,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .article:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(0,255,255,0.3);
+    }
+    .article img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    .article h3 {
+      font-size: 1.4rem;
+      color: #00ffff;
+      margin-bottom: 0.8rem;
+    }
+    .article p {
+      color: #ccc;
+      font-size: 1rem;
+      flex-grow: 1;
+    }
+    .article a {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #00ffff;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .article a:hover { color: #0077ff; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+      color: #aaa;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 2rem;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      main { padding: 5rem 1.5rem 2rem; }
+      .headline h2 { font-size: 2.2rem; }
+      .featured img { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Rafael<span style="color:#0077ff;">Tech</span></div>
+    <nav>
+      <ul>
+        <li><a href="project.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="berita.html">Berita</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="headline">
+      <h2>Berita Teknologi Terkini</h2>
+      <p>Analisis eksklusif dan tren terkini dari dunia kecerdasan buatan, robotika, hingga inovasi kuantum. RafaelTech membawa kamu melihat masa depan teknologi dari sudut pandang yang berbeda.</p>
+    </section>
+
+    <section class="featured">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5P-jm6UXLBmEpU-WXNNaeEY4wEB3R8lG6dQ3n4qc3Vw&s=10" alt="AI Generatif">
+      <h3>AI Generatif 2.0: Evolusi Kesadaran Digital</h3>
+      <p>Kecerdasan buatan kini tak hanya meniru manusia — tapi mulai membangun intuisi. Dari arsitektur multimodal hingga sistem otonom yang bisa belajar tanpa data besar, dunia teknologi tengah memasuki era “AI yang sadar konteks”. RafaelTech menelusuri bagaimana sistem ini berpotensi mengubah cara manusia berpikir, berkreasi, dan berinteraksi.</p>
+      <small>Diterbitkan: 13 November 2025 | Penulis: Tim Riset RafaelTech</small>
+    </section>
+
+    <div class="grid">
+      <div class="article">
+        <img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1000&q=80" alt="Robotika">
+        <h3>Revolusi Robotika: Dari Asisten ke Mitra Intelektual</h3>
+        <p>Robot modern kini tak lagi sekadar menjalankan tugas, melainkan memahami tujuan. RafaelTech meneliti bagaimana integrasi AI membuat robot beradaptasi terhadap manusia secara emosional dan sosial.</p>
+        <a href="#">Baca selengkapnya →</a>
+      </div>
+
+      <div class="article">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVPrTXRMKu6b1CyczlqeMvFv-TQzE74J4w2H00PgJlTg&s=10" alt="Quantum Computing">
+        <h3>Quantum Leap: Menembus Batas Komputasi Klasik</h3>
+        <p>Kemajuan stabilitas qubit membuka jalan menuju sistem AI kuantum pertama di dunia — mempercepat pembelajaran mesin hingga seribu kali lipat.</p>
+        <a href="#">Baca selengkapnya →</a>
+      </div>
+
+      <div class="article">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxeMu7wfM5TmwofrZlAfbGZF3XMMFRRvBh2-ITM61hQg&s=10" alt="Neural Interfaces">
+        <h3>Neural Interface: Pikiran Jadi Kode</h3>
+        <p>Interaksi antara otak dan mesin kini nyata. RafaelTech mengulas perusahaan yang menciptakan jembatan langsung antara neuron dan sistem AI.</p>
+        <a href="#">Baca selengkapnya →</a>
+      </div>
+
+      <div class="article">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh7JW9ALTojSUjbRgjX2B_XywtfUB04hCfKPOX7MoBEQ&s=10" alt="Cybersecurity AI">
+        <h3>AI & Keamanan Siber: Ancaman Menjadi Peluang</h3>
+        <p>Model AI terbaru mampu memprediksi serangan siber sebelum terjadi. RafaelTech membahas sistem keamanan adaptif yang berevolusi mengikuti pola ancaman global.</p>
+        <a href="#">Baca selengkapnya →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 RafaelTech — Portal berita dan analisis teknologi masa depan.
+  </footer>
+
+</body>
+</html>

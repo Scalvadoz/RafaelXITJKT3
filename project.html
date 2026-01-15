@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RafaelTech | Inovasi Masa Depan</title>
+  <style>
+    /* ===== RESET & FONT ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #f0f0f0;
+      background: #0a0a0f;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: 0.3s ease;
+    }
+
+    header:hover {
+      background: rgba(10, 10, 20, 0.95);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #00ffff;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px #00ffff;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav ul li a {
+      position: relative;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #00ffff;
+      box-shadow: 0 0 8px #00ffff;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #00ffff;
+      transform: translateY(-2px);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Overlay futuristik */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 0, 20, 0.9), rgba(0, 0, 50, 0.6));
+      backdrop-filter: blur(2px);
+      z-index: 1;
+      animation: pulseGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.8; }
+      100% { opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #eaf6ff;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      background: linear-gradient(90deg, #00ffff, #0077ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+      margin-bottom: 0.5rem;
+      animation: slideDown 1.5s ease;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      color: #b0dfff;
+      margin-bottom: 2rem;
+      animation: slideUp 2s ease;
+    }
+
+    .hero-content a.btn {
+      padding: 0.9rem 2rem;
+      border: 2px solid #00ffff;
+      color: #00ffff;
+      border-radius: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      background: transparent;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+
+    .hero-content a.btn:hover {
+      background: #00ffff;
+      color: #0a0a0f;
+      box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+      transform: scale(1.05);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideDown {
+      from {opacity: 0; transform: translateY(-40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      header {
+        padding: 0.8rem 1.5rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo">Rafael<span style="color:#0077ff;">Tech</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="berita.html">Berita</a></li>
+        <li><a href="contact.html">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Inovasi untuk Masa Depan</h1>
+      <p>Menghubungkan teknologi dan imajinasi tanpa batas.</p>
+      <a href="tentang.html" class="btn">Jelajahi Lebih Lanjut</a>
+    </div>
+  </section>
+
+</body>
+</html>
